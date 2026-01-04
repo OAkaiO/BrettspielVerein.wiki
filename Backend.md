@@ -43,3 +43,5 @@ The log level can be specified in the .env file, and supports the levels of Mono
 * `Emergency`
 
 In addition, `Off` can be specified, in that case the loggers will use a NoopHandler and not do anything.
+
+At least handled exceptions should be logged.
