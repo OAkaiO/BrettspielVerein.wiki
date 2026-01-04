@@ -28,3 +28,18 @@ A `Controller` can return this value in case of it not being able to handle the 
 
 ## 500
 A fallback code that indicates an error that is outside of user control. Would come up if calling another service on the back end, e.g. the DB, fails.
+
+# Logging
+Logging is done with [Monolog](https://github.com/Seldaek/monolog). Loggers are obtained by using the `LoggerFactory`, which supports a testing mode, which will make the logger log to memory. Otherwise, it will use the file specified in the .env file. If the file path is absolute, the absolute path is used, otherwise it will use the path relative to the .env file.
+
+The log level can be specified in the .env file, and supports the levels of Monolog:
+* `Debug`
+* `Info`
+* `Notice`
+* `Warning`
+* `Error`
+* `Critical`
+* `Alert`
+* `Emergency`
+
+In addition, `Off` can be specified, in that case the loggers will use a NoopHandler and not do anything.
